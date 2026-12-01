@@ -120,9 +120,10 @@ header { position: relative; z-index: 2; }
 .bubble {
   position: relative;
   z-index: 1;
-  width: min(84vw, 380px);
+  /* Menor e mais abaixo: sobra espaço em cima para os ícones caírem até ele. */
+  width: min(62vw, 270px);
   aspect-ratio: 1;
-  margin: 8px auto 0;
+  margin: 110px auto 0;
   display: grid;
   place-items: center;
 }
@@ -337,7 +338,7 @@ footer .social svg { width: 20px; height: 20px; }
     padding: 24px 0 56px;
     text-align: left;
   }
-  .bubble { width: min(40vw, 480px); margin: 0 auto; }
+  .bubble { width: min(28vw, 360px); margin: 80px auto 0; }
 
   h1 { font-size: clamp(88px, 8vw, 112px); }
   .tagline { font-size: 34px; margin-top: 14px; }
