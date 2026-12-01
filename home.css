@@ -95,6 +95,7 @@ a { color: inherit; }
 
 /* Primeira dobra: ilustração e texto (um embaixo do outro no celular). */
 .hero {
+  position: relative; /* a chuva de ícones (canvas) ocupa a primeira dobra inteira */
   display: grid;
   gap: 8px;
   padding: 12px 0 56px;
@@ -102,8 +103,23 @@ a { color: inherit; }
   overflow-x: clip; /* o brilho do círculo passa um pouco das bordas */
 }
 
+/* Ícones de distração caindo (rain.js): atrás do círculo e do texto, sem receber toques. */
+.rain {
+  position: absolute;
+  /* Começa no topo da página (acima do círculo), para os ícones terem espaço para cair. */
+  top: -90px;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 90px);
+  z-index: 0;
+  pointer-events: none;
+}
+/* O nome no topo fica na frente dos ícones. */
+header { position: relative; z-index: 2; }
+
 .bubble {
   position: relative;
+  z-index: 1;
   width: min(84vw, 380px);
   aspect-ratio: 1;
   margin: 8px auto 0;
@@ -139,21 +155,20 @@ a { color: inherit; }
   -webkit-mask-composite: xor;
   mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
 }
+/* O "M" do Migalus no centro (a imagem já traz a sombra lilás). */
 .bubble img {
   position: relative;
-  width: 75%;
+  width: 62%;
   height: auto;
-  margin-top: 4%;
-  filter: drop-shadow(0 10px 22px rgba(140, 102, 242, 0.35));
   animation: inhale 8s ease-in-out infinite;
-  transform-origin: 50% 100%;
+  transform-origin: 50% 50%;
 }
 
 @keyframes breathe { 0%, 100% { transform: scale(0.94); } 50% { transform: scale(1); } }
-@keyframes inhale  { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.025); } }
+@keyframes inhale  { 0%, 100% { transform: scale(0.96); } 50% { transform: scale(1); } }
 @keyframes glow    { 0%, 100% { opacity: 0.7; } 50% { opacity: 1; } }
 
-.copy { padding-top: 12px; }
+.copy { position: relative; z-index: 1; padding-top: 12px; }
 
 h1 {
   margin: 0;
@@ -348,4 +363,5 @@ footer .social svg { width: 20px; height: 20px; }
 @media (prefers-reduced-motion: reduce) {
   .aurora span, .bubble::before, .ring, .bubble img, .cta::after { animation: none; }
   .cta::after { display: none; }
+  .rain { display: none; }
 }
